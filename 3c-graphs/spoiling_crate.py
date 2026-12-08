@@ -17,25 +17,17 @@ def spoiling_crate(grid):
             elif cell == 1:
                 fresh_fruits += 1
     queue = deque(seeded_coordinates)
-    while queue:
-        if fresh_fruits == 0:
-            break
+    while queue and fresh_fruits > 0:
         level_length = len(queue)
         for _ in range(level_length):
             x, y = queue.popleft()
             # neighbours search
-            if (0 <= x - 1 < m) and grid[x - 1][y] == 1 and (x - 1, y) not in visited:
-                visited.add((x - 1, y))
-                queue.append((x - 1, y))
-            if (0 <= x + 1 < m) and grid[x + 1][y] == 1 and (x + 1, y) not in visited:
-                visited.add((x + 1, y))
-                queue.append((x + 1, y))
-            if (0 <= y - 1 < n) and grid[x][y - 1] == 1 and (x, y - 1) not in visited:
-                visited.add((x, y - 1))
-                queue.append((x, y - 1))
-            if (0 <= y + 1 < n) and grid[x][y + 1] == 1 and (x, y + 1) not in visited:
-                visited.add((x, y + 1))
-                queue.append((x, y + 1))
+            for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+                nx, ny = x + dx, y + dy
+                if (0 <= nx < m) and (0 <= ny < n) and grid[nx][ny] == 1 and (nx, ny) not in visited: # noqa
+                    coordinate = (nx, ny)
+                    visited.add(coordinate)
+                    queue.append(coordinate)
         fresh_fruits -= len(queue)
         minutes += 1
     return -1 if fresh_fruits > 0 else minutes
