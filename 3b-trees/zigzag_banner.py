@@ -1,5 +1,7 @@
 from collections import deque
-from tree_node import TreeNode, tree_a, tree_j
+
+from tree_node import tree_j
+
 
 def zigzag_banner(node):
     if node is None:

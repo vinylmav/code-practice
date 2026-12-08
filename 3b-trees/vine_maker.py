@@ -1,5 +1,3 @@
-from tree_node import TreeNode, tree_a
-
 def vine_maker(node):
     if node is None:
         return None

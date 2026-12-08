@@ -1,4 +1,5 @@
-from tree_node import *
+from tree_node import tree_f
+
 
 def hidden_treasure_paths(node, target):
     prefix_vault = {0: 1}

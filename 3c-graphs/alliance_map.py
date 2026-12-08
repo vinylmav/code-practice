@@ -1,5 +1,6 @@
 from collections import deque
 
+
 def alliance_map(cities):
     visited = set()
     # rover function

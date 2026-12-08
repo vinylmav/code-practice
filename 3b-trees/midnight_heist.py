@@ -1,4 +1,5 @@
-from tree_node import *
+from tree_node import TreeNode
+
 
 def midnight_heist(node):
     if node is None:
