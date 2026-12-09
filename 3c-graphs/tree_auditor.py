@@ -20,7 +20,7 @@ def tree_auditor(n, edges):
     #             visited.add(neighbour)
     #             if not dfs(neighbour, node):
     #                 return False
-    #         return True
+    #     return True
     # one rover is enough, since there shouldn't be any isolated regions.
     # if not dfs(0, -1):
         # return False
@@ -37,7 +37,9 @@ def tree_auditor(n, edges):
                 else:
                     visited.add(adj_server)
                     queue.append((adj_server, c_server))
-    rover()
+        return True
+    if not rover():
+        return False
     return len(visited) == n
 
 n = 4
